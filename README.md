@@ -4,6 +4,8 @@
 
 <p align="center"><a href="README.he.md"><img src="docs/readme/lang-he.svg" height="44" alt="לגרסה בעברית"></a></p>
 
+<p align="center" id="sk-design"><b>🎨 <a href="public/theme.css">Its own design</a>:</b> a fair split: coral, sky and gold, a bill that drops three coins, one for each friend, and a "₪40 each" tag.<br>The top bar keeps one quiet <b>⚙️ Settings</b> menu (language, dark mode) and never shifts.</p>
+
 <p align="center">
   <a href="https://evenly-app.up.railway.app"><img src="https://img.shields.io/badge/Open_live_demo-FFD5C9?style=for-the-badge&logo=googlechrome&logoColor=A8483A" alt="Open live demo"></a>
   <a href="https://github.com/NoyaAdivi/evenly/actions"><img src="https://img.shields.io/badge/See_the_pipeline-D9F3E7?style=for-the-badge&logo=githubactions&logoColor=1F7350" alt="See the pipeline"></a>

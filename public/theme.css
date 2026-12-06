@@ -1,0 +1,66 @@
+/* =====================================================================
+   Evenly · "Fair split" design
+   Coral, sky and gold coins: a bill drops three coins, each one lands on
+   a friend, and the "₪40 each" tag pops up. A playful sprayed headline.
+   ===================================================================== */
+:root{
+  --sk-paper:#fffdf9; --sk-ink:#2f2a3a; --sk-line:#f0dfd5; --sk-soft:#fff2ea; --sk-accent:#c24f34; --sk-shadow:rgba(90,50,30,.12);
+  --sk-display:"Rubik Spray Paint","Rubik",system-ui,sans-serif; --sk-body:"Rubik",system-ui,sans-serif; --ev-mono:"JetBrains Mono",ui-monospace,monospace;
+  --ev-coral:#ffc6b5; --ev-coral-d:#c24f34; --ev-sky:#cfe4ff; --ev-sky-d:#2d6cc0; --ev-gold:#ffe39a; --ev-gold-d:#9a6a00; --ev-mint:#d2f2e2; --ev-mint-d:#22805a;
+  --bg:#fffaf5; --bg2:#fff1e8; --surface:#fffdf9; --line:#f0dfd5; --ink:#2f2a3a; --muted:#7d7186;
+  --peach:#ffd5c6; --peach-ink:#b3482f; --lav:#d8e7ff; --lav-ink:#2d6cc0; --sage:#d2f2e2; --sage-ink:#22805a; --butter:#ffeab0; --butter-ink:#8f6400; --accent:#e2694c; --accent2:#2d6cc0;
+}
+html[data-theme="dark"],html.dark{
+  --sk-paper:#261d1b; --sk-ink:#f8efea; --sk-line:#45332d; --sk-soft:#2f2420; --sk-accent:#ffab94;
+  --ev-coral:#6a3428; --ev-coral-d:#ffab94; --ev-sky:#1f3456; --ev-sky-d:#a9cbff; --ev-gold:#5a4718; --ev-gold-d:#ffd76a; --ev-mint:#1c3d2e; --ev-mint-d:#8fe3bd;
+}
+body{ background:radial-gradient(900px 600px at 100% 0,#ffe0d4 0,transparent 60%),radial-gradient(800px 600px at 0 100%,#dbeaff 0,transparent 60%),var(--bg)!important }
+.glow{ display:none!important }
+h1{ font-family:var(--sk-display)!important; font-weight:400!important; letter-spacing:.5px }
+h1 em{ font-style:normal; color:var(--ev-coral-d)!important; background:none!important; -webkit-text-fill-color:currentColor!important }
+h2,h3{ font-family:var(--sk-body)!important; font-weight:800!important }
+header#top{ position:sticky; top:0; z-index:50; background:var(--sk-paper)!important; border-bottom:1.5px solid var(--sk-line); backdrop-filter:none!important }
+.ev-coin{ animation:2.4s ease infinite; animation-duration:5s }
+.ev-coin.c1{ animation-name:ev-c1 } .ev-coin.c2{ animation-name:ev-c2 } .ev-coin.c3{ animation-name:ev-c3 }
+@keyframes ev-c1{ 0%,20%{ transform:translate(0,0) scale(.3); opacity:0 } 25%{ opacity:1; transform:translate(0,0) scale(1) } 50%,85%{ transform:translate(-120px,40px) } 100%{ transform:translate(-120px,40px); opacity:0 } }
+@keyframes ev-c2{ 0%,24%{ transform:translate(0,0) scale(.3); opacity:0 } 29%{ opacity:1; transform:translate(0,0) scale(1) } 54%,85%{ transform:translate(0,40px) } 100%{ transform:translate(0,40px); opacity:0 } }
+@keyframes ev-c3{ 0%,28%{ transform:translate(0,0) scale(.3); opacity:0 } 33%{ opacity:1; transform:translate(0,0) scale(1) } 58%,85%{ transform:translate(120px,40px) } 100%{ transform:translate(120px,40px); opacity:0 } }
+.ev-bill{ animation:ev-bill 5s ease-in-out infinite } @keyframes ev-bill{ 0%,100%{ transform:translateY(0) } 18%{ transform:translateY(-6px) rotate(-2deg) } 24%{ transform:translateY(2px) } }
+.ev-each{ transform-box:fill-box; transform-origin:center; animation:ev-each 5s cubic-bezier(.34,1.56,.64,1) infinite } @keyframes ev-each{ 0%,58%{ transform:scale(0) } 66%,92%{ transform:scale(1) } 100%{ transform:scale(0) } }
+.sk-scene{ max-width:460px }
+.card{ background:var(--sk-paper)!important; border:2px solid var(--sk-line)!important; border-radius:24px!important; box-shadow:0 16px 28px -22px rgba(90,50,30,.45)!important }
+.fx-tilt{ transform:none!important }
+.card:hover,.btn:hover,.chip:hover,.tap:hover{ transform:none!important }
+.btn.primary{ background:var(--ev-coral)!important; color:#6a1f0e!important; border:2px solid color-mix(in srgb,var(--ev-coral-d) 40%,transparent)!important; box-shadow:0 3px 0 color-mix(in srgb,var(--ev-coral-d) 35%,transparent)!important }
+html[data-theme="dark"] .btn.primary{ color:#ffe7df!important }
+
+/* ---------- fonts: soft and round (Varela Round for titles, Rubik for text) ---------- */
+:root{ --sk-display:"Varela Round","Rubik",system-ui,sans-serif; --sk-body:"Rubik",system-ui,sans-serif; --gr-mono:"Rubik",system-ui,sans-serif; --lk-mono:"Rubik",system-ui,sans-serif;
+  --font:"Rubik",system-ui,sans-serif; --font-display:"Varela Round","Rubik",sans-serif; --font-ui:"Rubik",system-ui,sans-serif; --font-body:"Rubik",system-ui,sans-serif }
+body,button,input,select,textarea{ font-family:"Rubik",system-ui,sans-serif }
+h1,h2,h3,.brand,.brand span,.brand b,.brand-txt b,.brand-text b,.hero-title,.sk-scene text{ font-family:"Varela Round","Rubik",system-ui,sans-serif!important; font-weight:400!important; letter-spacing:0!important; font-style:normal!important }
+
+/* ---------- shared pieces of this design layer ---------- */
+.sk-scene{ position:relative; height:190px; margin:18px auto 4px; max-width:520px; pointer-events:none }
+.sk-scene svg{ width:100%; height:100%; display:block; overflow:visible }
+.sk-scene text{ font-family:var(--sk-display) }
+/* the top bar stays put: no hover jumps or sliding pieces in it */
+.sk-calm,.sk-calm *{ transition-property:background-color,color,border-color!important; transition-duration:.2s!important; animation:none!important }
+.sk-calm a:hover,.sk-calm button:hover{ transform:none!important }
+/* the settings menu */
+.sk-cfgw{ position:relative; display:inline-flex; flex:none }
+.sk-cfg{ display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 14px; border-radius:14px; border:1.5px solid var(--sk-line); background:var(--sk-paper); color:var(--sk-ink); font:600 .92rem var(--sk-body); cursor:pointer }
+.sk-cfg:hover{ background:var(--sk-soft) }
+.sk-cfg:focus-visible{ outline:3px solid var(--sk-accent); outline-offset:2px }
+@media (max-width:640px){ .sk-cfg-t{ display:none } .sk-cfg{ width:42px; padding:0; justify-content:center } }
+.sk-panel{ position:absolute; top:calc(100% + 8px); inset-inline-end:0; z-index:1000; min-width:220px; padding:8px; border-radius:18px; background:var(--sk-paper); border:1.5px solid var(--sk-line); box-shadow:0 22px 40px -18px rgba(40,30,60,.35) }
+.sk-panel[hidden]{ display:none }
+.sk-row{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:8px 10px; border-radius:12px; color:var(--sk-ink); font:600 .92rem var(--sk-body) }
+.sk-row:hover{ background:var(--sk-soft) }
+.sk-row > :not(.sk-l){ flex:none; transform:none!important }
+.sk-bgfx{ position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden }
+.sk-bgfx i{ position:absolute; font-style:normal; font-size:24px; opacity:.2; animation:sk-drift 46s linear infinite }
+.sk-bgfx i:nth-child(1){ top:16%; animation-delay:-6s } .sk-bgfx i:nth-child(2){ top:48%; animation-duration:58s; animation-delay:-30s; font-size:18px } .sk-bgfx i:nth-child(3){ top:78%; animation-duration:52s; animation-delay:-18s } .sk-bgfx i:nth-child(4){ top:32%; animation-duration:64s; animation-delay:-44s; font-size:16px }
+@keyframes sk-drift{ from{ left:104%; transform:translateY(0) rotate(0) } 50%{ transform:translateY(-40px) rotate(14deg) } to{ left:-6%; transform:translateY(0) rotate(0) } }
+@media (prefers-reduced-motion:reduce){ .sk-scene *,.sk-bgfx i{ animation:none!important } }
+html.nk-still .sk-scene *,html.nk-still .sk-bgfx i{ animation:none!important }
