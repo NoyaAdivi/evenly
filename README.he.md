@@ -6,7 +6,7 @@
 
 <p align="center"><a href="README.md"><img src="docs/readme/lang-en.svg" height="44" alt="Read in English"></a></p>
 
-<p align="center" id="sk-design"><b>🎨 <a href="public/theme.css">עיצוב משלו</a>:</b> חלוקה הוגנת: אלמוג, תכלת וזהב, חשבון שמפיל שלושה מטבעות, אחד לכל חבר, ותגית "₪40 לכל אחד".<br>בסרגל העליון יש תפריט <b>⚙️ הגדרות</b> אחד ושקט (שפה, מצב כהה), והוא לא זז.</p>
+<p align="center" id="sk-design"><b>🎨 <a href="public/theme.css">עיצוב משלו</a>:</b> חלוקה הוגנת: אלמוג, תכלת וזהב, חשבון שמפיל שלושה מטבעות, אחד לכל חבר, ותגית "₪40 לכל אחד".<br>בסרגל העליון יש כפתורים פשוטים לשפה ולמצב כהה, והוא לא זז.</p>
 
 <p align="center">
   <a href="https://evenly-app.up.railway.app"><img src="https://img.shields.io/badge/%D7%9C%D7%93%D7%9E%D7%95_%D7%94%D7%97%D7%99-FFD5C9?style=for-the-badge&logo=googlechrome&logoColor=A8483A" alt="לדמו החי"></a>
