@@ -84,7 +84,7 @@
     b_bday: ['🎂 Birthday: {n}', '🎂 יום הולדת: {n}'], b_top: ['💸 Biggest share: {n}', '💸 החלק הגדול: {n}'], b_hero: ['🦸 Paid the most: {n}', '🦸 שילם/ה הכי הרבה: {n}'], b_even: ['🤝 Perfectly even', '🤝 מאוזן לגמרי'],
     snd: ['Sound', 'צלילים'], tot: ['Total', 'סה״כ']
   };
-  let lang = store.get('lang') || 'en';
+  let lang = store.get('lang') || 'he';
   const t = (k, v = {}) => { const a = L[k] || [k, k]; const x = a[lang === 'he' ? 1 : 0] ?? a[0]; return Array.isArray(x) ? x : x.replace(/\{(\w+)\}/g, (_, x) => v[x] ?? ''); };
   const fmt = (n) => (S.cur || '₪') + (+n).toLocaleString(lang === 'he' ? 'he-IL' : 'en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 

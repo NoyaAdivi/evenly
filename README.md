@@ -4,7 +4,7 @@
 
 <p align="center"><a href="README.he.md"><img src="docs/readme/lang-he.svg" height="44" alt="לגרסה בעברית"></a></p>
 
-<p align="center" id="sk-design"><b>🎨 <a href="public/theme.css">Its own design</a>:</b> a fair split: coral, sky and gold, a bill that drops three coins, one for each friend, and a "₪40 each" tag.<br>The menu sits in the middle of the top bar and never moves, next to plain language and dark mode buttons.</p>
+<p align="center" id="sk-design"><b>🎨 <a href="public/theme.css">Its own design</a>:</b> a fair split: coral, sky and gold, a bill that drops three coins, one for each friend, and a "₪40 each" tag.<br>The menu sits in the middle of the top bar and never moves, next to plain language and dark mode buttons. The draggable accessibility button wears the same soft pastels.</p>
 
 <p align="center">
   <a href="https://evenly-app.up.railway.app"><img src="https://img.shields.io/badge/Open_live_demo-FFD5C9?style=for-the-badge&logo=googlechrome&logoColor=A8483A" alt="Open live demo"></a>
@@ -98,7 +98,7 @@
       <ul>
         <li><a href="public/app.js"><b>Undo</b></a> for any person, dish or expense you remove</li>
         <li><b>₪ $ € £</b> shown everywhere you type an amount</li>
-        <li><b>Mobile first</b>, Hebrew and English, light and dark</li>
+        <li><b>Mobile first</b>, Hebrew by default with English one tap away, light and dark</li>
         <li><a href="public/fx.js"><b>✨ Playful motion</b></a>: sections float in as you scroll, cards tilt and glow under the mouse, buttons ripple and the main ones burst with pastel sparkles . On top of that <a href="public/fun.js">fun.js</a> makes the total shine when it changes, the main buttons magnetic and the hero drift with a soft parallax (all off with reduced motion)</li>
       </ul>
     </td>

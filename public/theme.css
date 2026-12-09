@@ -70,3 +70,9 @@ header#top{ position:sticky!important; top:0; z-index:60 }
 header#top .wrap.nav{ position:relative }
 header#top .links a{ transform:none!important; transition:background-color .2s ease,color .2s ease!important }
 @media (min-width:900px){ header#top .links{ position:absolute!important; left:50%; top:50%; transform:translate(-50%,-50%)!important; margin:0!important } }
+
+/* accessibility button: soft pastel in this site's own colors */
+.nk-tab{background:linear-gradient(135deg,#FFD5C8,#D6E5FF)!important;color:#3A3345!important;border-color:#fff!important;box-shadow:0 10px 24px rgba(58,51,69,.16)!important}
+html[data-theme="dark"] body .nk-tab{background:linear-gradient(135deg,#FFD5C8,#D6E5FF)!important;color:#3A3345!important;border-color:rgba(255,255,255,.55)!important;filter:brightness(.9)}
+html[data-theme="dark"] body{background:radial-gradient(900px 600px at 100% 0,#3a2620 0,transparent 60%),radial-gradient(800px 600px at 0 100%,#1d2840 0,transparent 60%),#18161D!important}
+html[data-theme="dark"]{--bg:#18161D;--bg2:#1E1B24;--surface:#232029;--line:#34303D;--ink:#EEE8F3;--muted:#A49CB0;--peach:#4A3631;--peach-ink:#F2BFAE;--lav:#38324D;--lav-ink:#C9BEF5;--sage:#2D3E34;--sage-ink:#A9D9B9;--butter:#433B26;--butter-ink:#EBD58F;--accent:#F2A58F;--accent2:#A9CBFF}
