@@ -72,7 +72,17 @@ header#top .links a{ transform:none!important; transition:background-color .2s e
 @media (min-width:900px){ header#top .links{ position:absolute!important; left:50%; top:50%; transform:translate(-50%,-50%)!important; margin:0!important } }
 
 /* accessibility button: soft pastel in this site's own colors */
-.nk-tab{background:linear-gradient(135deg,#FFD5C8,#D6E5FF)!important;color:#3A3345!important;border-color:#fff!important;box-shadow:0 10px 24px rgba(58,51,69,.16)!important}
-html[data-theme="dark"] body .nk-tab{background:linear-gradient(135deg,#FFD5C8,#D6E5FF)!important;color:#3A3345!important;border-color:rgba(255,255,255,.55)!important;filter:brightness(.9)}
+.nk-tab{background:#FFD5C8!important;color:#3A3345!important;border-color:#fff!important;box-shadow:0 10px 24px rgba(58,51,69,.16)!important}
+html[data-theme="dark"] body .nk-tab{background:#FFD5C8!important;color:#3A3345!important;border-color:rgba(255,255,255,.55)!important;filter:brightness(.9)}
 html[data-theme="dark"] body{background:radial-gradient(900px 600px at 100% 0,#3a2620 0,transparent 60%),radial-gradient(800px 600px at 0 100%,#1d2840 0,transparent 60%),#18161D!important}
 html[data-theme="dark"]{--bg:#18161D;--bg2:#1E1B24;--surface:#232029;--line:#34303D;--ink:#EEE8F3;--muted:#A49CB0;--peach:#4A3631;--peach-ink:#F2BFAE;--lav:#38324D;--lav-ink:#C9BEF5;--sage:#2D3E34;--sage-ink:#A9D9B9;--butter:#433B26;--butter-ink:#EBD58F;--accent:#F2A58F;--accent2:#A9CBFF}
+
+/* polish: soft single-color buttons and readable text */
+.na-chip[aria-pressed=true]{background:#FFD5C8!important;color:#3A3345!important;border-color:transparent!important;box-shadow:0 6px 16px rgba(58,51,69,.12)!important}
+html:not([data-theme="dark"]) #hero div.chips button.chip.c1{color:rgb(155,62,41)!important}
+html:not([data-theme="dark"]) #hero div.chips button.chip.c2{color:rgb(41,99,175)!important}
+html:not([data-theme="dark"]) #hero div.chips button.chip.c3{color:rgb(30,112,79)!important}
+html:not([data-theme="dark"]) #hero div.chips a.chip.c4{color:rgb(133,93,0)!important}
+html:not([data-theme="dark"]) #hero button.receipt-art.tap span.tag.t1{color:rgb(155,62,41)!important}
+html:not([data-theme="dark"]) #hero button.receipt-art.tap span.tag.t2{color:rgb(30,112,79)!important}
+html:not([data-theme="dark"]) #hero button.receipt-art.tap span.tag.t3{color:rgb(41,99,175)!important}
