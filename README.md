@@ -15,8 +15,8 @@
 <p align="center">
   <a href="https://github.com/NoyaAdivi/evenly/actions/workflows/ci.yml"><img src="https://github.com/NoyaAdivi/evenly/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/NoyaAdivi/evenly/actions/workflows/deploy.yml"><img src="https://github.com/NoyaAdivi/evenly/actions/workflows/deploy.yml/badge.svg" alt="Deploy"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/NoyaAdivi/evenly?color=DAD5FF&labelColor=5548C8" alt="License"></a>
-  <a href="https://github.com/NoyaAdivi/evenly/commits/main"><img src="https://img.shields.io/github/last-commit/NoyaAdivi/evenly?color=FFD5C9&labelColor=A8483A" alt="Last commit"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/NoyaAdivi/evenly?color=FFE6DE&labelColor=2D6CC0" alt="License"></a>
+  <a href="https://github.com/NoyaAdivi/evenly/commits/main"><img src="https://img.shields.io/github/last-commit/NoyaAdivi/evenly?color=FFE6DE&labelColor=2D6CC0" alt="Last commit"></a>
 </p>
 
 <h3 align="center">Split any bill. End up even.</h3>
@@ -117,12 +117,12 @@ flowchart LR
   D --> E([☁️ Deploy to Railway])
   E --> F([❤️ /health reports<br/>the new commit])
   style A fill:#FFE6DE,stroke:#E36E57,color:#2C2668
-  style B fill:#E8E4FF,stroke:#6F60F0,color:#2C2668
-  style C fill:#D9F3E7,stroke:#1F7350,color:#1F4D38
+  style B fill:#E6F0FF,stroke:#2D6CC0,color:#2C2668
+  style C fill:#FFF1C7,stroke:#1F7350,color:#1F4D38
   style X fill:#FBD5E0,stroke:#A03A5C,color:#5C1F33
-  style D fill:#DAD5FF,stroke:#5548C8,color:#2C2668
+  style D fill:#DAD5FF,stroke:#24579C,color:#2C2668
   style E fill:#FFF1C9,stroke:#B98A1E,color:#5C4410
-  style F fill:#D9F3E7,stroke:#1F7350,color:#1F4D38
+  style F fill:#FFF1C7,stroke:#1F7350,color:#1F4D38
 ```
 
 <p align="center"><sub>Workflows: <a href=".github/workflows/ci.yml">ci.yml</a> · <a href=".github/workflows/deploy.yml">deploy.yml</a></sub></p>

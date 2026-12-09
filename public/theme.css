@@ -86,3 +86,10 @@ html:not([data-theme="dark"]) #hero div.chips a.chip.c4{color:rgb(133,93,0)!impo
 html:not([data-theme="dark"]) #hero button.receipt-art.tap span.tag.t1{color:rgb(155,62,41)!important}
 html:not([data-theme="dark"]) #hero button.receipt-art.tap span.tag.t2{color:rgb(30,112,79)!important}
 html:not([data-theme="dark"]) #hero button.receipt-art.tap span.tag.t3{color:rgb(41,99,175)!important}
+
+/* polish 2 */
+html:not([data-theme="dark"]) .na-eye,html:not([data-theme="dark"]) .na-tag{color:#B4482F!important}
+.to-top,.na-top{background:#FFE6DE!important;color:#B4482F!important;border-color:transparent!important}
+html:not([data-theme="dark"]) .nb-links a.on{color:rgb(178,72,48)!important}
+html:not([data-theme="dark"]) div.card.eps a.ep span.m.get{color:rgb(30,112,79)!important}
+html:not([data-theme="dark"]) div.card.eps a.ep span.m.post{color:rgb(41,99,175)!important}
