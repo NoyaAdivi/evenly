@@ -1,5 +1,5 @@
 /* Service worker: makes the site an installable app that also opens offline. */
-const VERSION = 'evenly-v14';
+const VERSION = 'evenly-v15';
 const SHELL = ["/", "/style.css", "/theme.css", "/theme.js", "/app.js", "/noya-kit.js", "/logo.svg", "/noya-app.js", "/faq.js", "/fx.js", "/fun.js", "/manifest.webmanifest", "/icons/icon-192.png"];
 
 self.addEventListener('install', (e) => {
