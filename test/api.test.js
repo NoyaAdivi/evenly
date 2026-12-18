@@ -83,7 +83,7 @@ test('POST /api/settle', async () => {
 test('responses carry security headers', async () => {
   const res = await fetch(`${base}/health`);
   assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
-  assert.equal(res.headers.get('x-frame-options'), 'SAMEORIGIN');
+  assert.equal(res.headers.get('content-security-policy'), "frame-ancestors 'self' https://noyaadivi.github.io");
 });
 
 test('POST /api is rate limited per IP', async () => {

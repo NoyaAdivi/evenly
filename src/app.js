@@ -40,9 +40,10 @@ function rateLimit({ windowMs = 60_000, max = 300 } = {}) {
 
 function securityHeaders(_req, res, next) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  // Only this site and my portfolio's "Try it here" window may show it in a frame
+  res.setHeader('Content-Security-Policy', "frame-ancestors 'self' https://noyaadivi.github.io");
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  res.setHeader('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()');
+  res.setHeader('Permissions-Policy', 'camera=(self "https://noyaadivi.github.io"), microphone=(), geolocation=()');
   next();
 }
 
