@@ -5,6 +5,7 @@ const { splitBill, ValidationError } = require('./split');
 const { parseReceipt } = require('./receipt');
 const { settle } = require('./settle');
 const rooms = require('./rooms');
+const keepalive = require('./keepalive');
 const pkg = require('../package.json');
 
 function currentCommit() {
@@ -68,7 +69,8 @@ function createApp({ limit } = {}) {
       status: 'ok',
       version: pkg.version,
       commit: currentCommit(),
-      uptimeSeconds: Math.round((Date.now() - startedAt) / 1000)
+      uptimeSeconds: Math.round((Date.now() - startedAt) / 1000),
+      keepAlive: keepalive.last
     });
   });
 
