@@ -42,6 +42,7 @@
     even: ['Even it out', 'לאזן'], pctsum: ['{n}% of 100%', '{n}% מתוך 100%'], fill: ['Rest split equally between the empty ones', 'השאר מתחלק שווה בין מי שהשאיר ריק'],
     drop1: ['Drop a photo of the receipt', 'גוררים לכאן תמונה של הקבלה'], drop2: ['or click · Hebrew + English · read in your browser', 'או לוחצים · עברית ואנגלית · נקרא בדפדפן'],
     cam: ['📷 Photo', '📷 לצלם'], sample: ['✨ Sample', '✨ דוגמה'], shint: ['The photo never leaves your device.', 'התמונה לא יוצאת מהמכשיר.'],
+    ocrfail: ['Could not read the photo. Try again or add dishes by hand', 'לא הצלחתי לקרוא את התמונה. אפשר לנסות שוב או להוסיף מנות ידנית'],
     loading: ['Loading the reader…', 'טוען את מנוע הזיהוי…'], reading: ['Reading the receipt…', 'קורא את הקבלה…'], found: ['Found {n} dishes ✓', 'נמצאו {n} מנות ✓'], none: ['No dishes found, add them by hand', 'לא נמצאו מנות, אפשר להוסיף ידנית'],
     fromdish: ['↻ Fill from dishes', '↻ למלא מהמנות'],
     p_food: ['Food', 'אוכל'], p_drink: ['Drinks', 'שתייה'], p_dessert: ['Dessert', 'קינוח'], p_taxi: ['Taxi', 'מונית'], p_tix: ['Tickets', 'כרטיסים'], p_other: ['Other', 'אחר'],
@@ -439,9 +440,10 @@
     const pv = $('#preview'); $('#pimg').src = URL.createObjectURL(file); pv.classList.add('show', 'busy');
     try {
       hint('loading'); prog(0.03); await loadOCR(); hint('reading');
-      const { data } = await Tesseract.recognize(await shrink(file), 'heb+eng', { logger: (m) => m.status === 'recognizing text' && prog(0.1 + m.progress * 0.9) });
+      const small = await shrink(file);
+      const { data } = await new Promise((ok, no) => { Tesseract.recognize(small, 'heb+eng', { logger: (m) => m.status === 'recognizing text' && prog(0.1 + m.progress * 0.9), errorHandler: no }).then(ok, no); });
       await useText(data.text);
-    } catch (e) { if ($('#shint')) $('#shint').textContent = e.message; }
+    } catch (e) { if ($('#shint')) $('#shint').textContent = e?.message && e.message !== 'Failed to fetch' ? e.message : ''; if (!$('#shint')?.textContent) hint('ocrfail'); }
     finally { pv.classList.remove('busy'); setTimeout(() => $('#prog')?.classList.remove('show'), 800); }
   }
   async function useText(text) {
