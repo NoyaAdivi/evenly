@@ -221,7 +221,7 @@
   /* ---------- picker ---------- */
   function renderPicker() {
     $('#groups').innerHTML = ['all', 'rest', 'simple', 'trip'].map((g) => `<button data-g="${g}" class="${S.group === g ? 'on' : ''}">${esc(t('g_' + g))}</button>`).join('');
-    $('#modes').innerHTML = MODES.map((m, i) => `<button class="mode ${S.group !== 'all' && S.group !== m.g ? 'dim' : ''}" data-m="${m.k}" style="--c:var(${m.c});animation-delay:${i * 45}ms">${m.isNew ? `<span class="new">${esc(t('neu'))}</span>` : ''}<span class="em">${m.e}</span><h4>${esc(t('m_' + m.k))}</h4><p>${esc(t('m_' + m.k + '_d'))}</p></button>`).join('');
+    $('#modes').innerHTML = MODES.map((m, i) => `<button class="mode ${S.group !== 'all' && S.group !== m.g ? 'dim' : ''}" data-m="${m.k}" style="--c:var(${m.c});animation-delay:${i * 45}ms">${m.isNew ? `<span class="new">${esc(t('neu'))}</span>` : ''}<span class="em">${m.e}</span><h4 aria-level="3">${esc(t('m_' + m.k))}</h4><p>${esc(t('m_' + m.k + '_d'))}</p></button>`).join('');
   }
   $('#groups').onclick = (e) => { const b = e.target.closest('button'); if (b) { S.group = b.dataset.g; renderPicker(); } };
   $('#modes').onclick = (e) => { const b = e.target.closest('.mode'); if (b) openMode(b.dataset.m, true); };
