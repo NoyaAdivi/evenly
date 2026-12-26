@@ -77,7 +77,7 @@
     s_extra: ['Extras', 'תוספות'], round: ['🪙 Round up, no coins', '🪙 לעגל למעלה, בלי מטבעות'], off: ['Off', 'בלי'],
     bday_t: ['Birthday / treated: others pay for them', 'יום הולדת / מוזמן: האחרים משלמים עליו'], bdayon: ['🎂 {n} is treated!', '🎂 {n} מוזמן/ת!'],
     treated: ['🎁 Treated', '🎁 מוזמן/ת'], covers: ['covers {a} of the treat', 'משתתף/ת ב־{a} מההזמנה'], rext: ['🪙 Rounding added {a} to the tip', '🪙 העיגול הוסיף {a} לטיפ'],
-    img: ['🖼️ Image', '🖼️ תמונה'], undo: ['Undo', 'ביטול'], removed: ['Removed', 'נמחק'], wheel: ['🎡 Roulette', '🎡 רולטה'], msgto: ['Hi {n}! Your part is {a} 💜 (Evenly)', 'היי {n}! החלק שלך הוא {a} 💜 (Evenly)'],
+    img: ['🖼️ Image', '🖼️ תמונה'], undo: ['Undo', 'ביטול'], removed: ['Removed', 'נמחק'], wheel: ['🎡 Roulette', '🎡 רולטה'], w_fair: ['Fair wheel: whoever paid less gets a bigger slice', 'גלגל הוגן: מי ששילם פחות מקבל פרוסה גדולה יותר'], w_none: ['Nobody has paid yet, so everyone starts equal', 'עוד אף אחד לא שילם, אז כולם מתחילים שווה'], w_clr: ['Reset', 'איפוס'], msgto: ['Hi {n}! Your part is {a} 💜 (Evenly)', 'היי {n}! החלק שלך הוא {a} 💜 (Evenly)'],
     w_title: ['Who pays for everyone?', 'מי משלם על כולם?'], w_sub: ['Spin it. No take-backs 😈', 'מסובבים. אין חרטות 😈'], w_spin: ['Spin!', 'לסובב!'], w_win: ['🎉 {n} pays! {a}', '🎉 {n} משלם/ת! {a}'], w_set: ['Set as payer', 'לקבוע כמשלם/ת'],
     i_title: ['Your split as an image', 'החלוקה כתמונה'], i_sub: ['Perfect for the group chat or a story', 'מושלם לקבוצה או לסטורי'], i_dl: ['⬇️ Download', '⬇️ להורדה'], i_share: ['📤 Share', '📤 לשתף'],
     recent: ['🕘 Recent splits', '🕘 חלוקות אחרונות'],
@@ -720,14 +720,23 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
   const css = (v) => getComputedStyle(root).getPropertyValue(v).trim();
 
+  /* who paid before, by name, in this browser only: the fair wheel gives a bigger slice to whoever paid less */
+  const paidLog = () => { try { return JSON.parse(store.get('paidlog') || '{}'); } catch { return {}; } };
+  const paidKey = (g) => g.name.trim().toLowerCase();
   function wheelModal() {
     const ppl = S.guests.filter((g) => g.name.trim()); if (ppl.length < 2) return;
-    modal(`<h3>🎡 ${esc(t('w_title'))}</h3><p>${esc(t('w_sub'))}</p><div class="wheelw"><canvas id="wc" width="680" height="680"></canvas></div><div class="winner" id="win"></div><div class="acts"><button class="btn primary" id="spin">${esc(t('w_spin'))}</button></div>`);
-    const c = $('#wc'), x = c.getContext('2d'), n = ppl.length, seg = (Math.PI * 2) / n;
+    modal(`<h3>🎡 ${esc(t('w_title'))}</h3><p>${esc(t('w_sub'))}</p><div class="wheelw"><canvas id="wc" width="680" height="680"></canvas></div><label class="fair"><input type="checkbox" id="fair" ${store.get('fair') === '0' ? '' : 'checked'}><span>${esc(t('w_fair'))}</span></label><div class="tally" id="tally"></div><div class="winner" id="win"></div><div class="acts"><button class="btn primary" id="spin">${esc(t('w_spin'))}</button></div>`);
+    const c = $('#wc'), x = c.getContext('2d'), n = ppl.length; let segs = [], starts = [];
+    const weigh = () => {
+      const log = paidLog(), cnt = ppl.map((g) => log[paidKey(g)] || 0), mx = Math.max(...cnt), w = cnt.map((k) => ($('#fair').checked ? 1 + (mx - k) : 1)), sum = w.reduce((a, b) => a + b, 0);
+      segs = w.map((k) => (k / sum) * Math.PI * 2); let a = 0; starts = segs.map((s) => { const p = a; a += s; return p; });
+      $('#tally').innerHTML = mx ? ppl.map((g, i) => `<span style="background:${css(PAL[gi(g.id) % 4][0])};color:${css(PAL[gi(g.id) % 4][1])}">${esc(g.name)} · ${cnt[i]}</span>`).join('') + `<button type="button" id="clrpaid">${esc(t('w_clr'))}</button>` : `<small>${esc(t('w_none'))}</small>`;
+      if ($('#clrpaid')) $('#clrpaid').onclick = () => { store.set('paidlog', '{}'); weigh(); draw(rot); };
+    };
     const draw = (rot) => {
       x.clearRect(0, 0, 680, 680);
       ppl.forEach((g, i) => {
-        const a = rot + i * seg - Math.PI / 2;
+        const seg = segs[i], a = rot + starts[i] - Math.PI / 2;
         x.beginPath(); x.moveTo(340, 340); x.arc(340, 340, 330, a, a + seg); x.closePath();
         x.fillStyle = css(PAL[gi(g.id) % 4][0]); x.fill(); x.strokeStyle = css('--surface'); x.lineWidth = 6; x.stroke();
         x.save(); x.translate(340, 340); x.rotate(a + seg / 2); x.fillStyle = css(PAL[gi(g.id) % 4][1]);
@@ -735,20 +744,22 @@
       });
       x.beginPath(); x.arc(340, 340, 46, 0, Math.PI * 2); x.fillStyle = css('--surface'); x.fill(); x.font = '44px sans-serif'; x.textAlign = 'center'; x.fillText('💸', 340, 356);
     };
-    let rot = 0; draw(0);
+    let rot = 0; weigh(); draw(0);
+    $('#fair').onchange = (e) => { store.set('fair', e.target.checked ? '1' : '0'); weigh(); draw(rot); };
     $('#spin').onclick = () => {
-      const pick = Math.floor(Math.random() * n), turns = 5 + Math.floor(Math.random() * 3), TAU = Math.PI * 2;
-      const from = rot % TAU, jitter = (Math.random() - 0.5) * seg * 0.6, target = turns * TAU + ((TAU - (pick * seg + seg / 2) + jitter) % TAU + TAU) % TAU, st = performance.now(), dur = 4200;
-      let lastSeg = -1; $('#spin').disabled = true; $('#win').textContent = '';
+      let roll = Math.random() * Math.PI * 2, pick = starts.findLastIndex((s) => roll >= s); if (pick < 0) pick = 0;
+      const seg = segs[pick], turns = 5 + Math.floor(Math.random() * 3), TAU = Math.PI * 2;
+      const from = rot % TAU, jitter = (Math.random() - 0.5) * seg * 0.6, target = turns * TAU + ((TAU - (starts[pick] + seg / 2) + jitter) % TAU + TAU) % TAU, st = performance.now(), dur = 4200;
+      let lastSeg = -1; $('#spin').disabled = $('#fair').disabled = true; $('#win').textContent = '';
       const step = (now) => {
         const k = Math.min(1, (now - st) / dur), e = 1 - (1 - k) ** 4; rot = from + (target - from) * e; draw(rot);
-        const sIdx = Math.floor(((rot % (Math.PI * 2)) / seg)); if (sIdx !== lastSeg) { lastSeg = sIdx; beep('tick'); }
+        const back = (Math.PI * 2 - (rot % (Math.PI * 2))) % (Math.PI * 2), sIdx = starts.findLastIndex((s) => back >= s); if (sIdx !== lastSeg) { lastSeg = sIdx; beep('tick'); }
         if (k < 1) return requestAnimationFrame(step);
         const g = ppl[pick], w = $('#win');
         w.textContent = t('w_win', { n: g.name, a: last && !last.error && last.total ? fmt(last.total) : '' }); w.classList.remove('show'); void w.offsetWidth; w.classList.add('show');
-        beep('win'); burstAt(w); $('#spin').disabled = false;
+        beep('win'); burstAt(w); $('#spin').disabled = $('#fair').disabled = false;
         if (!last?.transfers && !$('#setp')) $('.acts', $('#mbox')).insertAdjacentHTML('beforeend', `<button class="btn ghost" id="setp">${esc(t('w_set'))}</button>`);
-        if ($('#setp')) $('#setp').onclick = () => { S.payer = String(g.id); closeModal(); render(last, '/api/split'); };
+        if ($('#setp')) $('#setp').onclick = () => { const log = paidLog(); log[paidKey(g)] = (log[paidKey(g)] || 0) + 1; store.set('paidlog', JSON.stringify(log)); S.payer = String(g.id); closeModal(); render(last, '/api/split'); };
       };
       requestAnimationFrame(step);
     };

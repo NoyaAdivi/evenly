@@ -26,6 +26,9 @@
   Under the hood, every push is tested, containerized and deployed to the cloud automatically.
 </p>
 
+<!-- new -->
+<p align="center"><a href="https://evenly-app.up.railway.app"><b>✨ New:</b></a> 🎡 A fair wheel that remembers who paid · 🎨 Softer colors · ✨ A splitting animation on tap</p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><a href="Dockerfile"><b>🐳 Docker</b></a><br><sub>multi-stage, non-root</sub></td>

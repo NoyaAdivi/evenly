@@ -28,6 +28,9 @@
   מאחורי הקלעים, כל push נבדק, נארז ב־Docker ועולה לענן לבד.
 </p>
 
+<!-- new -->
+<p align="center"><a href="https://evenly-app.up.railway.app"><b>✨ חדש:</b></a> 🎡 גלגל הוגן שזוכר מי כבר שילם · 🎨 צבעים רכים יותר · ✨ אנימציה שמתחלקת בלחיצה</p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><a href="Dockerfile"><b>🐳 Docker</b></a><br><sub>רב־שלבי, בלי root</sub></td>

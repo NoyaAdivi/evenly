@@ -33,6 +33,7 @@ window.NOYA_FAQ = {
   }
  ],
  "items": [
+  {"t": "split", "he": ["מה זה גלגל הוגן?", "ברולטה \"מי משלם\" אפשר להשאיר מסומן \"גלגל הוגן\". האתר זוכר בדפדפן מי שילם בפעמים הקודמות, ומי ששילם פחות מקבל פרוסה גדולה יותר בגלגל. אפשר לאפס בכל רגע."], "en": ["What is the fair wheel?", "In the \"who pays\" roulette you can keep \"Fair wheel\" ticked. The browser remembers who paid before, and whoever paid less gets a bigger slice. You can reset it any time."]},
   {
    "t": "split",
    "he": [
